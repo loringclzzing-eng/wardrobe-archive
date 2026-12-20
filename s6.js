@@ -105,8 +105,7 @@ function renderSettings(){
         imageConfigHtml() + '</div>' +
       '<div class="section-title">备份与恢复</div>' +
       '<div class="card" style="padding:15px">' +
-        '<div class="note-box" style="margin-bottom:13px">备份文件包含全部服装记录与照片，可单独保存到电脑、网盘或 U 盘。
-数据丢失或更换设备时，选择备份文件即可恢复；导入前会自动先备份当前数据。</div>' +
+        '<div class="note-box" style="margin-bottom:13px">备份文件包含全部服装记录与照片，可单独保存到电脑、网盘或 U 盘。\n数据丢失或更换设备时，选择备份文件即可恢复；导入前会自动先备份当前数据。</div>' +
         '<div class="backup-actions">' +
           '<button type="button" class="btn btn-primary" id="s-export">' + icon('download') + '导出备份</button>' +
           '<button type="button" class="btn btn-outline" id="s-import">' + icon('upload') + '恢复数据</button>' +
@@ -118,13 +117,10 @@ function renderSettings(){
         '<button type="button" class="btn" style="color:var(--danger)" id="s-clear">' + icon('trash') + '清空全部数据</button>' +
       '</div>' +
       '<div class="section-title">存储与隐私说明</div>' +
-      '<div class="note-box">所有数据与照片仅保存在本机浏览器（IndexedDB），不上传服务器；模型功能关闭时不发起任何网络请求。
-手动清除浏览器站点数据仍会删除记录，请妥善保管备份文件。
-如本地打开异常，可用 python3 -m http.server 启动后访问。</div>' +
+      '<div class="note-box">所有数据与照片仅保存在本机浏览器（IndexedDB），不上传服务器；模型功能关闭时不发起任何网络请求。\n手动清除浏览器站点数据仍会删除记录，请妥善保管备份文件。\n如本地打开异常，可用 python3 -m http.server 启动后访问。</div>' +
       '<div class="section-title">关于</div>' +
       '<div class="note-box">衣橱档案 M2（搭配与穿搭记录）· 数据版本 ' + DATA_VERSION +
-        '
-统计与退役建议（M3）、视觉评价与 AI 生图将在后续开放。</div>' +
+        '\n统计与退役建议（M3）、视觉评价与 AI 生图将在后续开放。</div>' +
     '</div>';
   bindSettingsEvents();
   refreshPersistStatus();
@@ -153,7 +149,5 @@ function aiConfigHtml(){
     '<div class="field-label">超时（毫秒）</div>' +
       '<input class="input" id="s-ai-timeout" type="number" min="2000" step="1000" value="' + cfg.timeoutMs + '">' +
     '<button type="button" class="btn btn-primary btn-block" style="margin-top:14px" id="s-ai-save">保存模型配置</button>' +
-    '<div class="note-box" style="margin-top:12px">云端模式：搭配标签会发送至服务商，图片默认不传。
-本地模式：Ollama 需设置 OLLAMA_ORIGINS 允许页面来源后重启；LM Studio 需勾选允许 CORS。
-豆包模型名需填写方舟「推理接入点」ID（ep- 开头）或对应模型 ID。</div>';
+    '<div class="note-box" style="margin-top:12px">云端模式：搭配标签会发送至服务商，图片默认不传。\n本地模式：Ollama 需设置 OLLAMA_ORIGINS 允许页面来源后重启；LM Studio 需勾选允许 CORS。\n豆包模型名需填写方舟「推理接入点」ID（ep- 开头）或对应模型 ID。</div>';
 }
