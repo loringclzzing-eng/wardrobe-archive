@@ -36,7 +36,7 @@ function bindLogForm(draft, editId){
     var btn = e.target.closest('.star-btn');
     if(!btn) return;
     var v = Number(btn.getAttribute('data-star'));
-    var draft.favoriteThatDay = draft.favoriteThatDay === v ? null : v;
+    draft.favoriteThatDay = draft.favoriteThatDay === v ? null : v;
     this.innerHTML = starButtonsHtml(draft.favoriteThatDay || 0);
   });
   document.getElementById('lf-problems').addEventListener('input', function(){
