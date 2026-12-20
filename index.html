@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- viewport：允许用户缩放，不写 maximum-scale / user-scalable=no -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衣橱档案 · 个人服装管理</title>
+<!-- favicon：内联 SVG，无需外部文件 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F4A6E'/%3E%3Cpath d='M11 8l5-3 5 3-2 4-3-1-3 1-2-4zm-2 5l3 2v9h-3V13zm14 0v11h-3V15l3-2z' fill='%23F6F4EF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ===== 应用骨架 ===== -->
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="15" height="15"><path fill="#F6F4EF" d="M8.5 5l3.5-2 3.5 2-1.6 3-1.9-.7L10 8 8.5 5zM7 9l2 1.4V19H7V9zm10 0v10h-2v-8.6L17 9z"/></svg>
+      </span>
+      衣橱档案
+    </div>
+    <span class="appbar-spacer"></span>
+  </div>
+</header>
+
+<!-- 主视图渲染挂载点：所有页面由 JS 渲染到此容器 -->
+<main id="app" class="app-main"></main>
+
+<!-- 底部导航：四个 Tab -->
+<nav class="tabbar">
+  <a class="tab-item" data-nav="wardrobe" href="#/wardrobe">
+    <svg class="tab-icon" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4v2H4V7zm-1 4h3v9H3v-9zm7 0h4v9h-4v-9zm8 0h3v9h-3v-9z"/></svg>
+    衣橱
+  </a>
+  <a class="tab-item" data-nav="style" href="#/style">
+    <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2l2.4 5.2L20 8l-4 4 1 6-5-2.8L7 18l1-6-4-4 5.6-.8L12 2z"/></svg>
+    搭配
+  </a>
+  <a class="tab-item" data-nav="logs" href="#/logs">
+    <svg class="tab-icon" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 011 1v17l-4-2.5L12 21l-4-2.5L4 21V4a1 1 0 011-1zm2 5v2h10V8H7zm0 4v2h7v-2H7z"/></svg>
+    记录
+  </a>
+  <a class="tab-item" data-nav="settings" href="#/settings">
+    <svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.9 4.7l-1.8 1 .3 2.2-2.1 1.2-1.6-1.3-1.8 1-.3 2.1H10l-.3-2.1-1.8-1-1.6 1.3-2.1-1.2.3-2.2-1.8-1v-1.4l1.8-1-.3-2.2 2.1-1.2 1.6 1.3 1.8-1 .3-2.1h3.6l.3 2.1 1.8 1 1.6-1.3 2.1 1.2-.3 2.2 1.8 1v1.4z"/></svg>
+    设置
+  </a>
+</nav>
+
+<!-- 模态框 / Toast 挂载点 -->
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+<script src="app6.js"></script>
+</body>
+</html>
