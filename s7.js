@@ -11,8 +11,7 @@ function visionConfigHtml(){
     '<input class="input" id="s-vision-key" type="password" value="' +
       esc(cfg.visionApiKey) + '" autocapitalize="off" spellcheck="false">' +
     '<button type="button" class="btn btn-primary btn-block" style="margin-top:14px" id="s-vision-save">保存视觉配置</button>' +
-    '<div class="note-box" style="margin-top:12px">视觉模型用于评价画布搭配或真人试穿照，仅在主动点击时调用。
-可与文本推荐使用同一服务商的 Key；豆包视觉模型需填写方舟接入点 ID。</div>';
+    '<div class="note-box" style="margin-top:12px">视觉模型用于评价画布搭配或真人试穿照，仅在主动点击时调用。\n可与文本推荐使用同一服务商的 Key；豆包视觉模型需填写方舟接入点 ID。</div>';
 }
 
 /** 生图模型配置卡片 HTML（上身效果图） */
@@ -28,8 +27,7 @@ function imageConfigHtml(){
     '<input class="input" id="s-image-key" type="password" value="' +
       esc(cfg.imageApiKey) + '" autocapitalize="off" spellcheck="false">' +
     '<button type="button" class="btn btn-primary btn-block" style="margin-top:14px" id="s-image-save">保存生图配置</button>' +
-    '<div class="note-box" style="margin-top:12px">上身效果图按张计费，仅成功出图才收费；生成图为风格灵感，无法 1:1 还原真实单品。
-豆包生图模型名填写方舟模型 ID，如 doubao-seedream-5-0。</div>';
+    '<div class="note-box" style="margin-top:12px">上身效果图按张计费，仅成功出图才收费；生成图为风格灵感，无法 1:1 还原真实单品。\n豆包生图模型名填写方舟模型 ID，如 doubao-seedream-5-0。</div>';
 }
 
 /** 统计单元格 HTML */
