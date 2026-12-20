@@ -42,10 +42,8 @@ function onGenerateLook(){
   var prompt = buildImagePrompt(plan, styleState.req);
   confirmModal({
     title:'AI 生成上身效果图',
-    message:'将根据当前方案的单品标签生成一张真人上身效果图。
-' +
-      '注意：生成图为风格灵感，无法 1:1 还原真实单品；按张计费，仅成功出图才收费。
-' +
+    message:'将根据当前方案的单品标签生成一张真人上身效果图。\n' +
+      '注意：生成图为风格灵感，无法 1:1 还原真实单品；按张计费，仅成功出图才收费。\n' +
       '模型：' + cfg.imageModel + '，确认生成？',
     confirmText:'确认生成'
   }).then(function(ok){
