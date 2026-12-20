@@ -2,7 +2,7 @@
 function roundRectPath(ctx, x, y, w, h, r){
   ctx.beginPath();
   ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y, x + w, y, r);
   ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r);
   ctx.arcTo(x, y, x + w, y, r);
@@ -134,7 +134,7 @@ function onDeleteLog(id){
   }).then(function(ok){
     if(!ok) return;
     dbDelete('wearLogs', id).then(function(){
-      state.logs = state.logs.filter(function(l){ l.id !== id; });
+      state.logs = state.logs.filter(function(l){ return l.id !== id; });
       toast('记录已删除');
       renderLogs();
     }).catch(function(e){ toast('删除失败：' + (e.message || e), true); });
@@ -158,7 +158,7 @@ function renderLogForm(editId){
   var app = document.getElementById('app');
   var draft;
   if(editId){
-    var old = state.logs.find(function(l){ l.id === editId; });
+    var old = state.logs.find(function(l){ return l.id === editId; });
     if(!old){ location.hash = '#/logs'; return; }
     draft = {
       date:old.date, wornIds:old.wornItems.slice(),
@@ -169,7 +169,7 @@ function renderLogForm(editId){
   }else{
     draft = blankLogDraft();
   }
-  var selectable = state.items.filter(function(it){ it.status !== '退役'; });
+  var selectable = state.items.filter(function(it){ return it.status !== '退役'; });
   var html = '<div class="logs-layout"><div class="card" style="padding:15px">' +
     '<div class="field-label">日期</div>' +
       '<input type="date" class="input" id="lf-date" value="' + esc(draft.date) + '">' +
