@@ -75,8 +75,7 @@ function importBackup(file){
     if(data.dataVersion !== DATA_VERSION){ toast('备份数据版本不兼容（当前版本 ' + DATA_VERSION + '）', true); return; }
     confirmModal({
       title:'导入备份',
-      message:'当前衣橱数据将被覆盖。
-导入前会先自动导出一份当前数据的备份。',
+      message:'当前衣橱数据将被覆盖。\n导入前会先自动导出一份当前数据的备份。',
       confirmText:'确认导入'
     }).then(function(ok){
       if(!ok) return;
