@@ -11,8 +11,7 @@ function confirmRetire(id){
   if(!it) return;
   confirmModal({
     title:'确认退役',
-    message:'将把「' + it.name + '」状态标记为「退役」，记录与照片保留不删除。
-可随时在编辑页改回「在橱」。',
+    message:'将把「' + it.name + '」状态标记为「退役」，记录与照片保留不删除。\n可随时在编辑页改回「在橱」。',
     confirmText:'确认退役'
   }).then(function(ok){
     if(!ok) return;
