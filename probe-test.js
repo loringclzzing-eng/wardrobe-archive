@@ -1,4 +1,4 @@
 function logCardHtml(log){
-  var h = '<button data-id="' + esc(log.id) + '">x</button>';
+  var h = '<button>' + icon('edit') + '</button>';
   return h;
 }
