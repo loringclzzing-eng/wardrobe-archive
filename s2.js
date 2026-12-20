@@ -93,7 +93,7 @@ function dbDelete(storeName, key){
 }
 /** 清空整个仓库 */
 function dbClear(storeName){
-  return tx(storeName, 'readwrite', function(store){ store.clear(); });
+  return tx(storeName, 'readwrite', function(store){ return store.clear(); });
 }
 
 /**
