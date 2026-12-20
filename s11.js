@@ -49,8 +49,6 @@ function bindStyleEvents(){
   var saveWear = document.getElementById('st-save-wear');
   if(saveWear) saveWear.addEventListener('click', onSaveWear);
   var savePlan = document.getElementById('st-save-plan');
-  if(savePlan) saveWear.addEventListener('click', onSaveWear);
-  var savePlan = document.getElementById('st-save-plan');
   if(savePlan) savePlan.addEventListener('click', onSavePlan);
   var clearBtn = document.getElementById('st-clear');
   if(clearBtn) clearBtn.addEventListener('click', onClear);
