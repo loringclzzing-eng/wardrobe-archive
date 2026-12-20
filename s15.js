@@ -37,7 +37,8 @@ function callChat(cfg, messages){
 }
 
 /**
- * 生成本地预过滤后的衣橱候选快照（纯文本，每槽位最多 6 件，控制输入 token；图片不参与，故不消耗图片算力）
+ * 生成本地预过滤后的衣橱候选快照（纯文本，每件一行 JSON）
+ * 每槽位最多 6 件，控制输入 token；图片不参与，故不消耗图片算力
  * @returns {{text:string, counts:number}}
  */
 function buildWardrobeSnapshot(items, req){
@@ -119,7 +120,7 @@ function normalizeAiOutfit(raw, req, sourceName){
     ? roundTo(raw.score, 3)
     : roundTo(0.7 + 0.05 * filled.length / SLOT_ORDER.length, 3);
   var reasons = Array.isArray(raw.reasons)
-    ? raw.reasons.filter(function(r){ typeof r === 'string'; }).slice(0, 3) : [];
+    ? raw.reasons.filter(function(r){ return typeof r === 'string'; }).slice(0, 3) : [];
   if(!reasons.length){
     reasons = buildOutfitReasons(slots, req,
       buildContext(state.items, state.logs, req),
