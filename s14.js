@@ -36,7 +36,7 @@ function bindLogForm(draft, editId){
     var btn = e.target.closest('.star-btn');
     if(!btn) return;
     var v = Number(btn.getAttribute('data-star'));
-    draft.favoriteThatDay = draft.favoriteThatDay === v ? null : v;
+    var draft.favoriteThatDay = draft.favoriteThatDay === v ? null : v;
     this.innerHTML = starButtonsHtml(draft.favoriteThatDay || 0);
   });
   document.getElementById('lf-problems').addEventListener('input', function(){
@@ -90,7 +90,7 @@ function onSaveLog(draft, editId){
 
 /* ===== 模块 16：模型适配层（OpenAI 兼容：本地 / 云端文本推荐） =====
  * 设计依据产品方案 5.6：统一推荐接口，规则引擎为默认实现与兜底；
- * 本模块只负责文本推荐，视觉评价与生图在后续模块追加。
+ * 本模块只负责文本搭配推荐，视觉评价与生图在后续模块追加。
  */
 
 /**
