@@ -37,8 +37,7 @@ function callChat(cfg, messages){
 }
 
 /**
- * 生成本地预过滤后的衣橱候选快照（纯文本，每件一行 JSON）
- * 每槽位最多 6 件，控制输入 token；图片不参与，故不消耗图片算力
+ * 生成本地预过滤后的衣橱候选快照（纯文本，每槽位最多 6 件，控制输入 token；图片不参与，故不消耗图片算力）
  * @returns {{text:string, counts:number}}
  */
 function buildWardrobeSnapshot(items, req){
@@ -66,18 +65,12 @@ function buildWardrobeSnapshot(items, req){
 /** 构建推荐对话：系统角色约束输出格式，用户角色给需求与候选清单 */
 function buildRecommendMessages(snapshotText, req){
   var system =
-    '你是一名专业服装搭配师。根据用户需求与衣橱候选清单，从候选 id 中为每个槽位挑选 1 件组成完整搭配。
-' +
-    '硬性要求：
-' +
-    '1. 只能使用清单中出现过的 id，不得编造；不同槽位不能使用同一 id。
-' +
-    '2. top、bottom 为必需槽位；配饰槽位有合适候选才填，没有就留空。
-' +
-    '3. 综合考虑场合、季节、颜色协调（黑白灰百搭）、风格统一与穿着频次，避免总选同一件。
-' +
-    '4. 只输出 JSON，结构：{"outfits":[{"slots":{"top":"id","bottom":"id","outer":"id","footwear":"id","bag":"id","scarf":"id","hat":"id"},"score":0.95,"confidence":0.9,"reasons":["理由1","理由2"]}]}
-' +
+    '你是一名专业服装搭配师。根据用户需求与衣橱候选清单，从候选 id 中为每个槽位挑选 1 件组成完整搭配。\n' +
+    '硬性要求：\n' +
+    '1. 只能使用清单中出现过的 id，不得编造；不同槽位不能使用同一 id。\n' +
+    '2. top、bottom 为必需槽位；配饰槽位有合适候选才填，没有就留空。\n' +
+    '3. 综合考虑场合、季节、颜色协调（黑白灰百搭）、风格统一与穿着频次，避免总选同一件。\n' +
+    '4. 只输出 JSON，结构：{"outfits":[{"slots":{"top":"id","bottom":"id","outer":"id","footwear":"id","bag":"id","scarf":"id","hat":"id"},"score":0.95,"confidence":0.9,"reasons":["理由1","理由2"]}]}\n' +
     '5. 输出 1 个你认为最优的方案；score、confidence 取 0–1 小数；reasons 给 2–3 条中文理由。';
   var user =
     '日期：' + req.date + '\n' +
@@ -126,7 +119,7 @@ function normalizeAiOutfit(raw, req, sourceName){
     ? roundTo(raw.score, 3)
     : roundTo(0.7 + 0.05 * filled.length / SLOT_ORDER.length, 3);
   var reasons = Array.isArray(raw.reasons)
-    ? raw.reasons.filter(function(r){ return typeof r === 'string'; }).slice(0, 3) : [];
+    ? raw.reasons.filter(function(r){ typeof r === 'string'; }).slice(0, 3) : [];
   if(!reasons.length){
     reasons = buildOutfitReasons(slots, req,
       buildContext(state.items, state.logs, req),
