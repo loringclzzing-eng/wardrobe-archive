@@ -1,4 +1,6 @@
+
+/** 单条记录卡片 HTML */
 function logCardHtml(log){
-  var h = '<button type="button" class="icon-btn" data-log-act="edit" data-log-id="' + esc(log.id) + '">' + icon('edit') + '</button>';
-  return h;
+  var html = '<button type="button" class="icon-btn" data-log-act="edit" data-log-id="' + esc(log.id) + '">' + icon('edit') + '</button>';
+  return html;
 }
