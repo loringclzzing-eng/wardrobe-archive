@@ -91,9 +91,7 @@ function onAiGenerate(){
   var preset = TEXT_PROVIDER_PRESETS[cfg.textProvider];
   var isLocal = preset && preset.kind === 'local';
   var estimateTokens = Math.round(snapshot.counts * 90 + 900);
-  var msg = (isLocal ? '本地模型，不产生云端费用。
-' : '云端调用，搭配标签将发送至服务商。
-') +
+  var msg = (isLocal ? '本地模型，不产生云端费用。\n' : '云端调用，搭配标签将发送至服务商。\n') +
     '候选单品 ' + snapshot.counts + ' 件，预估输入约 ' + estimateTokens + ' token，确认调用？';
   confirmModal({title:'AI 生成搭配', message:msg, confirmText:'确认调用'}).then(function(ok){
     if(!ok) return;
