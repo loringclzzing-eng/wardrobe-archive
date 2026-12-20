@@ -391,7 +391,7 @@ img{display:block;max-width:100%}
 @media (min-width:760px){
   .app-main{padding-top:22px}
   .item-grid{grid-template-columns:repeat(4,1fr);gap:14px}
-  .detail-layout{display:grid;grid-template-columns:minmax(300,420px) 1fr;gap:22px;align-items:start}
+  .detail-layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start}
   .form-layout{max-width:640px;margin:0 auto}
   .settings-layout{max-width:640px;margin:0 auto}
   .fab{right:max(24px,calc(50vw - 520px))}
